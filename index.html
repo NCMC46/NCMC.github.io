@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Web Gallery</title>
+        <link href="style/form.css" rel="stylesheet" type="text/css" />
+        <link href="style/gallery.css" rel="stylesheet" type="text/css" />
+        <link href="style/global.css" rel="stylesheet" type="text/css" />
+        <link href="style/miscellaneous.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <header>
+            <h1>The Web Gallery</h1>
+            <p>Share and explore beautiful images</p>
+        </header>
+
+        <div id="gallery-page" class="page active">
+            <button id="toggle-form" class="toggle-form">Add New Image</button>
+            
+            <form id="add-image-form" style="display: none;">
+                <h2>Add A New Image</h2>
+                <div class="form-group">
+                    <label for="image-title">Image Name</label>
+                    <input type="text" id="image-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="image-author">Author</label>
+                    <input type="text" id="image-author" required>
+                </div>
+                <div class="form-group">
+                    <label for="image-url">Image URL</label>
+                    <input type="url" id="image-url" required>
+                </div>
+                <button type="submit">Add Image</button>
+            </form>
+
+            <div class="gallery-container">
+                <div class="image-nav">
+                    <button id="prev-image" class="shift">◀</button>
+                </div>
+                <div class="image-display">
+                    <div id="empty-gallery" class="empty-state">
+                        <h2>No Images Yet</h2>
+                        <p>Contribute to the image gallery!</p>
+                    </div>
+                    
+                    <div id="image-container" style="display: none;">
+                        <img id="current-image" class="current-image" >
+                        <div class="image-info">
+                            <h2 id="image-title-display"></h2>
+                            <p id="image-author-display"></p>
+                        </div>
+                        <div class="image-nav">
+
+                            <button id="delete-image" class="delete">Delete Image</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-nav">
+                    <button id="next-image" class="shift">▶</button>
+                </div>
+            </div>
+            <div class="comments-section">
+                <h2>Comments</h2>
+                <form id="add-comment-form">
+                    <div class="form-group">
+                        <label for="comment-author">Your Name</label>
+                        <input type="text" id="comment-author" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment-text">Your Comment</label>
+                        <textarea id="comment-text" rows="3" required></textarea>
+                    </div>
+                    <button type="submit">Add Comment</button>
+                </form>
+                
+                <div id="comments-container">
+                    <div id="empty-comments" class="empty-state">
+                        <p>Share your thoughts on this image!</p>
+                    </div>
+                    <div id="comments-list"></div>
+                </div>
+                
+                <div class="comment-nav">
+                    <button id="next-comments" class="nav">Next page</button>
+                    <button id="prev-comments" class="nav">Previous page</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <a href="./credits.html">credits</a>
+    </footer>
+    
+    <script type="module" src="./js/controller.mjs"></script>
+    </body>
+</html>
